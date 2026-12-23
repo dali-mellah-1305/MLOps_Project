@@ -292,3 +292,20 @@ HISTORY_END_DATE = "2025-01-08"
 TRAIN_END_DATE = "2025-01-22"
 
 VALIDATION_END_DATE = "2025-01-26"
+
+
+import os
+
+MLFLOW_TRACKING_URI = os.getenv(
+    "MLFLOW_TRACKING_URI",
+    "http://127.0.0.1:5000"
+)
+
+MLFLOW_EXPERIMENT_NAME = "NYC-Taxi-Trip-Duration"
+
+
+# MLflow Model Registry
+
+REGISTERED_MODEL_NAME = "NYC-Taxi-Duration-Model"
+
+MODEL_ALIAS = "candidate"

@@ -27,3 +27,19 @@ mlartifacts/
 
 # Logs
 *.log
+
+
+dvc/cache/
+.dvc/tmp/
+
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-wal
+mlflow.db-shm
+
+
+/models/
+.env
+.env.*
+*.log

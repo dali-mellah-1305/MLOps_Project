@@ -1,0 +1,4 @@
+Metric,Objective,Actual,Passed
+MAE,< 5 minutes,4.558250985224028,True
+RMSE,< 8 minutes,7.013681424120589,True
+R2,> 0.70,0.6217765858359375,False

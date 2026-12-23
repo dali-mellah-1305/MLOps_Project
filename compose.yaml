@@ -1,0 +1,30 @@
+services:
+
+  api:
+
+    image: nyc-taxi-api:1.0
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: "3.12"
+
+    container_name: nyc-taxi-api
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    environment:
+      MLFLOW_TRACKING_URI: "http://host.docker.internal:5000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3))['model_loaded'] is True"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s

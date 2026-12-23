@@ -1,0 +1,8 @@
+Cleaning_Step,Rows_Before,Rows_Removed,Rows_After
+Duplicate Removal,100000,0,100000
+Critical Missing Values,100000,0,100000
+Invalid Duration,100000,48,99952
+Invalid Monthly Period,99952,0,99952
+Invalid Distance,99952,0,99952
+Invalid Location,99952,0,99952
+Duration Outside Business Scope,99952,1079,98873

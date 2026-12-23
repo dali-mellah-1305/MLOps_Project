@@ -1,0 +1,182 @@
+schema: '2.0'
+stages:
+  data_cleaning:
+    cmd: python -m src.data.data_cleaning
+    deps:
+    - path: Data/raw/nyc_yellow_taxi_2025_01_sample.csv
+      hash: md5
+      md5: 2a7e7e69418425e59ca1620431de3704
+      size: 10843066
+    - path: Data/raw/taxi_zone_lookup.csv
+      hash: md5
+      md5: c6064b7c144c716450641f769659d178
+      size: 12331
+    - path: requirements-lock.txt
+      hash: md5
+      md5: d41d8cd98f00b204e9800998ecf8427e
+      size: 0
+    - path: src/config.py
+      hash: md5
+      md5: 163bf3c24230542e1dffc582cae6f9d0
+      size: 6482
+    - path: src/data/data_cleaning.py
+      hash: md5
+      md5: d50f45c10c3c733e2269623f72157423
+      size: 11579
+    outs:
+    - path: Data/processed/nyc_taxi_cleaned_refactored.csv
+      hash: md5
+      md5: 32a48b3f664dbe6180a3388cdc0819ba
+      size: 12206326
+    - path: reports/data_cleaning_report_refactored.csv
+      hash: md5
+      md5: 4f4e3760c675451189462d03aaa71cf7
+      size: 237
+    - path: reports/excluded_trips_refactored.csv
+      hash: md5
+      md5: ada1431f065281d9849c69db76514087
+      size: 160255
+  feature_engineering:
+    cmd: python -m src.features.feature_engineering
+    deps:
+    - path: Data/processed/nyc_taxi_cleaned_refactored.csv
+      hash: md5
+      md5: 32a48b3f664dbe6180a3388cdc0819ba
+      size: 12206326
+    - path: Data/raw/taxi_zone_lookup.csv
+      hash: md5
+      md5: c6064b7c144c716450641f769659d178
+      size: 12331
+    - path: requirements-lock.txt
+      hash: md5
+      md5: d41d8cd98f00b204e9800998ecf8427e
+      size: 0
+    - path: src/config.py
+      hash: md5
+      md5: 163bf3c24230542e1dffc582cae6f9d0
+      size: 6482
+    - path: src/data/load_data.py
+      hash: md5
+      md5: 54505c4b0207ac2b7c7b0e4ad5f32ebb
+      size: 2023
+    - path: src/features/feature_engineering.py
+      hash: md5
+      md5: 43e14b7db8514b911099bdfdf1d994b9
+      size: 14998
+    outs:
+    - path: Data/processed/global_statistics_refactored.json
+      hash: md5
+      md5: f98d6a860cca9d80a678d63673345673
+      size: 84
+    - path: Data/processed/route_statistics_refactored.csv
+      hash: md5
+      md5: bdf04e497ca58d9d5394409c0de259b8
+      size: 134169
+    - path: Data/processed/test_refactored.csv
+      hash: md5
+      md5: c0eb59c181521b16c80d005541f06f0d
+      size: 2900605
+    - path: Data/processed/train_refactored.csv
+      hash: md5
+      md5: 8c77bbce55060aa327e23c596583ce90
+      size: 6686356
+    - path: Data/processed/validation_refactored.csv
+      hash: md5
+      md5: a4486df8a2eadfbb2434d07a9136684b
+      size: 2219407
+  train_model:
+    cmd: python -m src.models.train_model
+    deps:
+    - path: Data/processed/train_refactored.csv
+      hash: md5
+      md5: 8c77bbce55060aa327e23c596583ce90
+      size: 6686356
+    - path: requirements-lock.txt
+      hash: md5
+      md5: d41d8cd98f00b204e9800998ecf8427e
+      size: 0
+    - path: src/config.py
+      hash: md5
+      md5: 163bf3c24230542e1dffc582cae6f9d0
+      size: 6482
+    - path: src/data/load_data.py
+      hash: md5
+      md5: 54505c4b0207ac2b7c7b0e4ad5f32ebb
+      size: 2023
+    - path: src/features/feature_engineering.py
+      hash: md5
+      md5: 43e14b7db8514b911099bdfdf1d994b9
+      size: 14998
+    - path: src/features/preprocessing.py
+      hash: md5
+      md5: d891b01a554e95f0ff3ad1b6c68620c8
+      size: 1911
+    - path: src/models/model.py
+      hash: md5
+      md5: 3162e240adade746a705508b31fc2ba0
+      size: 659
+    - path: src/models/train_model.py
+      hash: md5
+      md5: 7cf226db8ac9bc1bdf090b5b49f7302e
+      size: 3140
+    outs:
+    - path: models/taxi_duration_model_refactored.joblib
+      hash: md5
+      md5: 2f2f59f4a1617aab29883463ad6135af
+      size: 12852
+  evaluate_model:
+    cmd: python -m src.models.evaluate_model
+    deps:
+    - path: Data/processed/test_refactored.csv
+      hash: md5
+      md5: c0eb59c181521b16c80d005541f06f0d
+      size: 2900605
+    - path: Data/processed/validation_refactored.csv
+      hash: md5
+      md5: a4486df8a2eadfbb2434d07a9136684b
+      size: 2219407
+    - path: models/taxi_duration_model_refactored.joblib
+      hash: md5
+      md5: 2f2f59f4a1617aab29883463ad6135af
+      size: 12852
+    - path: requirements-lock.txt
+      hash: md5
+      md5: d41d8cd98f00b204e9800998ecf8427e
+      size: 0
+    - path: src/config.py
+      hash: md5
+      md5: 163bf3c24230542e1dffc582cae6f9d0
+      size: 6482
+    - path: src/data/load_data.py
+      hash: md5
+      md5: 54505c4b0207ac2b7c7b0e4ad5f32ebb
+      size: 2023
+    - path: src/features/feature_engineering.py
+      hash: md5
+      md5: 43e14b7db8514b911099bdfdf1d994b9
+      size: 14998
+    - path: src/features/preprocessing.py
+      hash: md5
+      md5: d891b01a554e95f0ff3ad1b6c68620c8
+      size: 1911
+    - path: src/models/evaluate_model.py
+      hash: md5
+      md5: 9732a0d50aceb7f2a6baf9e61a56366b
+      size: 4658
+    - path: src/models/model.py
+      hash: md5
+      md5: 3162e240adade746a705508b31fc2ba0
+      size: 659
+    - path: src/models/train_model.py
+      hash: md5
+      md5: 7cf226db8ac9bc1bdf090b5b49f7302e
+      size: 3140
+    outs:
+    - path: reports/business_success_criteria_refactored.csv
+      hash: md5
+      md5: 8d03715bdd9635457488d096268914ce
+      size: 136
+    - path: reports/final_test_metrics_refactored.csv
+      hash: md5
+      md5: c5cd7fcf077acb642b1f13d47adda037
+      size: 160

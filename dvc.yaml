@@ -1,0 +1,61 @@
+stages:
+  data_cleaning:
+    cmd: python -m src.data.data_cleaning
+    deps:
+      - src/data/data_cleaning.py
+      - src/config.py
+      - requirements-lock.txt
+      - Data/raw/nyc_yellow_taxi_2025_01_sample.csv
+      - Data/raw/taxi_zone_lookup.csv
+    outs:
+      - Data/processed/nyc_taxi_cleaned_refactored.csv
+      - reports/data_cleaning_report_refactored.csv
+      - reports/excluded_trips_refactored.csv
+
+  feature_engineering:
+    cmd: python -m src.features.feature_engineering
+    deps:
+      - src/features/feature_engineering.py
+      - src/data/load_data.py
+      - src/config.py
+      - requirements-lock.txt
+      - Data/processed/nyc_taxi_cleaned_refactored.csv
+      - Data/raw/taxi_zone_lookup.csv
+    outs:
+      - Data/processed/train_refactored.csv
+      - Data/processed/validation_refactored.csv
+      - Data/processed/test_refactored.csv
+      - Data/processed/route_statistics_refactored.csv
+      - Data/processed/global_statistics_refactored.json
+
+  train_model:
+    cmd: python -m src.models.train_model
+    deps:
+      - src/models/train_model.py
+      - src/models/model.py
+      - src/features/preprocessing.py
+      - src/features/feature_engineering.py
+      - src/data/load_data.py
+      - src/config.py
+      - requirements-lock.txt
+      - Data/processed/train_refactored.csv
+    outs:
+      - models/taxi_duration_model_refactored.joblib
+
+  evaluate_model:
+    cmd: python -m src.models.evaluate_model
+    deps:
+      - src/models/evaluate_model.py
+      - src/models/train_model.py
+      - src/models/model.py
+      - src/features/preprocessing.py
+      - src/features/feature_engineering.py
+      - src/data/load_data.py
+      - src/config.py
+      - requirements-lock.txt
+      - models/taxi_duration_model_refactored.joblib
+      - Data/processed/validation_refactored.csv
+      - Data/processed/test_refactored.csv
+    outs:
+      - reports/final_test_metrics_refactored.csv
+      - reports/business_success_criteria_refactored.csv

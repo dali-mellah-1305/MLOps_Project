@@ -1,0 +1,29 @@
+# Virtual Environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/raw/*
+data/processed/*
+
+# Trained models
+models/*
+
+# Testing
+.pytest_cache/
+
+# Environment variables
+.env
+
+# MLOps artifacts
+mlruns/
+mlartifacts/
+
+# Logs
+*.log

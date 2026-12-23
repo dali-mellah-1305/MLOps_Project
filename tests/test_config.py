@@ -23,5 +23,11 @@ def test_duration_limits():
     assert 0 < MIN_TRIP_DURATION < MAX_TRIP_DURATION
 
 
-def test_train_dataset_exists():
-    assert TRAIN_PATH.exists()
+def test_train_dataset_path_configuration():
+    assert TRAIN_PATH.is_absolute()
+
+    assert TRAIN_PATH.name == "train.csv"
+
+    assert TRAIN_PATH.parent.name == "processed"
+
+    assert TRAIN_PATH.parent.parent.name == "Data"

@@ -359,3 +359,83 @@ The GitHub workflow at `.github/workflows/ci.yml` is configured to run Python te
 ---
 
 Portfolio project demonstrating regression modeling, experiment tracking, data and pipeline versioning, testable inference engineering and containerized ML serving. The repository should keep credentials, local tracking databases, environment files, virtual environments and large model/data outputs out of Git. DVC-pointer and pipeline metadata are version-controlled; raw data and model artifacts are restored through their appropriate storage systems.
+
+
+## Live Demo
+
+- [Web Application](https://dali-mellah-1305.github.io/MLOps_Project/)
+- [Backend API](https://nyc-taxi-api-g8rg.onrender.com/)
+- [Swagger Documentation](https://nyc-taxi-api-g8rg.onrender.com/docs)
+- [API Health Check](https://nyc-taxi-api-g8rg.onrender.com/health)
+- [GitHub Actions](https://github.com/dali-mellah-1305/MLOps_Project/actions)
+
+The application is deployed using GitHub Pages for the frontend
+and Render for the containerized Machine Learning backend.
+
+
+## Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[NYC Taxi Dataset] --> B[Data Cleaning]
+    B --> C[Feature Engineering]
+    C --> D[Model Training]
+    D --> E[Model Evaluation]
+    E --> F[MLflow Model Registry]
+    F --> G[Deployment Bundle]
+    G --> H[Docker Image]
+    H --> I[GitHub Container Registry]
+    I --> J[Render FastAPI Backend]
+
+    K[GitHub Repository] --> L[GitHub Actions CI/CD]
+    L --> M[Python Tests]
+    M --> N[Publish Serving Image to GHCR]
+
+    K --> O[Frontend Deployment Workflow]
+    O --> P[GitHub Pages]
+    P <-->|HTTPS / JSON| J
+    Q[User] <--> P
+```
+## Deployment
+
+### Backend
+
+- Framework: FastAPI
+- Containerization: Docker
+- Registry: GitHub Container Registry (GHCR)
+- Cloud platform: Render
+- Docker image tag: `render-v2`
+- Model version: `1`
+- Model loading strategy: Deployment Bundle
+
+The deployed backend loads the trained model and feature artifacts
+directly from the Docker image, independently of the local MLflow server.
+
+### Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- GitHub Pages
+
+The frontend communicates with the backend through HTTPS requests.
+Cross-Origin Resource Sharing (CORS) is configured in FastAPI.
+
+### CI/CD
+
+| Workflow | Responsibility |
+|---|---|
+| `ci.yml` | Python tests and serving image publication |
+| `pages.yml` | Automated frontend deployment |
+
+The autonomous Render image is currently built and published
+manually. Frontend deployment is automated through GitHub Actions.
+
+## Limitations
+
+- The model was trained on historical January 2025 taxi data.
+- Real-time traffic information is not included.
+- The R² business objective of 0.70 was not achieved.
+- Render free instances may experience cold-start delays.
+- Production monitoring and automated retraining are not implemented.
+- This application is intended for educational and portfolio purposes.

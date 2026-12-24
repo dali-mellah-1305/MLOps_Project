@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NYC Taxi AI | Trip Duration Prediction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="navbar">
+
+        <div class="container">
+
+            <a class="brand" href="./">
+                NYC Taxi AI
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <p class="hero-label">
+                Machine Learning • NYC Yellow Taxi
+            </p>
+
+            <h1>Predict your taxi trip duration.</h1>
+
+            <p class="hero-description">
+                Estimate travel time between New York City
+                taxi zones using Machine Learning.
+            </p>
+
+            <a href="#prediction" class="primary-button">
+                Predict a trip
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <section id="prediction">
+
+            <div class="section-heading">
+                <h2>Trip Duration Prediction</h2>
+                <p>Enter your trip details.</p>
+            </div>
+
+            <div class="prediction-grid">
+
+                <!-- Input Form -->
+
+                <article class="card">
+
+                    <h3>Trip details</h3>
+
+                    <form id="prediction-form">
+
+                        <div class="form-group">
+
+                            <label for="pickup-location">
+                                Pickup location
+                            </label>
+
+                            <select id="pickup-location"
+                                    name="pickup_location_id"
+                                    required>
+
+                                <option value="" disabled selected>
+                                    Select pickup location
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="dropoff-location">
+                                Dropoff location
+                            </label>
+
+                            <select id="dropoff-location"
+                                    name="dropoff_location_id"
+                                    required>
+
+                                <option value="" disabled selected>
+                                    Select dropoff location
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="pickup-datetime">
+                                Departure date and time
+                            </label>
+
+                            <input type="datetime-local"
+                                   id="pickup-datetime"
+                                   name="pickup_datetime"
+                                   value="2025-01-22T08:30"
+                                   required>
+
+                            <small>New York local time</small>
+
+                        </div>
+
+
+                        <button type="submit"
+                                id="predict-button"
+                                class="primary-button"
+                                disabled>
+
+                            Predict Duration
+
+                        </button>
+
+                        <p id="error-message"
+                           class="error-message"
+                           role="alert"
+                           hidden>
+                        </p>
+
+                    </form>
+
+                </article>
+
+
+                <!-- Prediction Result -->
+
+                <article class="card result-card"
+                         aria-live="polite">
+
+                    <h3>Prediction result</h3>
+
+                    <div class="result-value">
+
+                        <span id="prediction-value">--</span>
+
+                        <span class="result-unit">min</span>
+
+                    </div>
+
+                    <p>Estimated trip duration</p>
+
+                    <p id="result-message">
+                        Select your trip details to get a prediction.
+                    </p>
+
+                    <hr>
+
+                    <div class="result-details">
+
+                        <div>
+                            <span>Model</span>
+                            <strong>Polynomial Ridge</strong>
+                        </div>
+
+                        <div>
+                            <span>Model version</span>
+                            <strong id="model-version">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Prediction corrected</span>
+                            <strong id="prediction-corrected">
+                                --
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>NYC Taxi AI — Data Science & MLOps Project</p>
+
+            <a href="https://github.com/dali-mellah-1305/MLOps_Project">
+                View source code
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
